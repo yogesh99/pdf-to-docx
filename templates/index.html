@@ -8,9 +8,12 @@
   <body>
     <div class="container">
       <h1>PDF → DOCX Converter</h1>
-      <p>Upload your PDF and download the converted DOCX file instantly.</p>
+      <p class="subtext">
+        Convert your PDF files into clean and editable DOCX documents.
+      </p>
 
       <form id="convertForm">
+        <label class="file-label">Choose PDF File</label>
         <input
           type="file"
           id="fileInput"
@@ -18,11 +21,13 @@
           accept="application/pdf"
           required
         />
-        <button type="submit">Convert to DOCX</button>
+        <button type="submit" class="convert-btn">Convert to DOCX</button>
       </form>
 
       <div id="result"></div>
     </div>
+
+    <footer>Developed by <strong>Yogesh S Waradkar</strong></footer>
 
     <script>
       document
@@ -36,7 +41,8 @@
           const formData = new FormData();
           formData.append("file", fileInput.files[0]);
 
-          document.getElementById("result").innerHTML = "Processing...";
+          document.getElementById("result").innerHTML =
+            "<p class='loading'>Converting...</p>";
 
           const res = await fetch("/convert", {
             method: "POST",
@@ -51,7 +57,7 @@
         `;
           } else {
             document.getElementById("result").innerHTML =
-              "<p>Error: " + data.error + "</p>";
+              "<p class='error'>Error: " + data.error + "</p>";
           }
         });
     </script>

@@ -39,14 +39,19 @@ async def home():
 # PDF → DOCX conversion route
 @app.post("/convert")
 async def convert(file: UploadFile = File(...)):
-    if not file.filename.endswith(".pdf"):
+    if not file.filename.lower().endswith(".pdf"):
         return {"error": "Only PDF files are allowed"}
 
-    # Save uploaded PDF
+    # Extract clean name: example.pdf → example
+    original_name = Path(file.filename).stem
+    output_filename = f"{original_name}.docx"
+
+    # Create temporary paths
     uid = uuid.uuid4().hex
     pdf_path = UPLOAD_DIR / f"input_{uid}.pdf"
-    docx_path = OUTPUT_DIR / f"output_{uid}.docx"
+    docx_path = OUTPUT_DIR / output_filename
 
+    # Save uploaded PDF
     with open(pdf_path, "wb") as f:
         shutil.copyfileobj(file.file, f)
 
@@ -58,7 +63,10 @@ async def convert(file: UploadFile = File(...)):
     except Exception as e:
         return {"error": f"Conversion failed: {str(e)}"}
 
-    return {"download_url": f"/download/{docx_path.name}"}
+    return {
+        "download_url": f"/download/{output_filename}"
+    }
+
 
 
 # Download DOCX
