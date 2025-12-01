@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Environment
+venv/
+env/
+.venv/
+
+# Build/output
+output/
+uploads/
+*.zip
+
+# System
+.DS_Store
+.vscode/
+.idea/

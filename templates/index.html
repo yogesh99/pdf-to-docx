@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>YWLabs - PDF → DOCX Converter</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>PDF → DOCX Converter</h1>
+      <p>Upload your PDF and download the converted DOCX file instantly.</p>
+
+      <form id="convertForm">
+        <input
+          type="file"
+          id="fileInput"
+          name="file"
+          accept="application/pdf"
+          required
+        />
+        <button type="submit">Convert to DOCX</button>
+      </form>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      document
+        .getElementById("convertForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const fileInput = document.getElementById("fileInput");
+          if (!fileInput.files.length) return;
+
+          const formData = new FormData();
+          formData.append("file", fileInput.files[0]);
+
+          document.getElementById("result").innerHTML = "Processing...";
+
+          const res = await fetch("/convert", {
+            method: "POST",
+            body: formData,
+          });
+
+          const data = await res.json();
+
+          if (data.download_url) {
+            document.getElementById("result").innerHTML = `
+            <a class="download-btn" href="${data.download_url}">Download DOCX</a>
+        `;
+          } else {
+            document.getElementById("result").innerHTML =
+              "<p>Error: " + data.error + "</p>";
+          }
+        });
+    </script>
+  </body>
+</html>
