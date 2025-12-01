@@ -1,25 +1,35 @@
+/* UNIVERSAL RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  background-color: #182235;
+  background-color: #0d1117;
   color: #ffffff;
   font-family: "Segoe UI", Arial, sans-serif;
-  margin: 0;
-  padding: 40px 20px;
+  padding: 20px;
   text-align: center;
 }
 
+/* MAIN CONTAINER */
 .container {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
-  padding: 40px;
+  padding: 28px;
   border-radius: 16px;
+  width: 100%;
   max-width: 450px;
   margin: 0 auto;
 }
 
+/* HEADINGS */
 h1 {
-  color: white;
+  color: #4e9cff;
   margin-bottom: 10px;
+  font-size: 1.6rem;
 }
 
 .subtext {
@@ -28,30 +38,38 @@ h1 {
   font-size: 14px;
 }
 
+/* LABEL */
 label.file-label {
   font-size: 14px;
   color: #58a6ff;
   font-weight: bold;
+  display: block;
+  margin-bottom: 10px;
 }
 
+/* FILE INPUT — FIXED FOR MOBILE */
 input[type="file"] {
-  margin: 15px 0 25px 0;
   background: #161b22;
-  padding: 12px;
+  padding: 14px;
   width: 100%;
   border-radius: 8px;
   border: 1px solid #30363d;
   color: white;
+  font-size: 15px;
+  display: block; /* ensures it stays inside container */
+  margin: 0 auto 22px auto;
+  max-width: 100%; /* prevents overflow */
+  overflow: hidden; /* prevents Safari overflow bug */
 }
 
+/* BUTTON */
 .convert-btn {
   width: 100%;
   background: #4e9cff;
-  color: white;
+  color: #0d1117;
   font-size: 16px;
   border: none;
-  padding: 12px;
-  margin-top: 10px;
+  padding: 14px;
   border-radius: 10px;
   cursor: pointer;
   transition: 0.2s;
@@ -62,31 +80,54 @@ input[type="file"] {
   background: #1f6feb;
 }
 
+/* DOWNLOAD BUTTON */
 .download-btn {
-  display: inline-block;
+  display: block;
   padding: 14px 25px;
   background: #2ea043;
   color: white;
   text-decoration: none;
   border-radius: 10px;
   font-weight: bold;
-  margin-top: 20px;
+  margin: 25px auto 0 auto;
+  max-width: 300px;
+  text-align: center;
 }
 
 .download-btn:hover {
   background: #238636;
 }
 
-.loading {
-  color: #4e9cff;
-}
-
-.error {
-  color: #ff6b6b;
-}
-
+/* FOOTER */
 footer {
   margin-top: 40px;
   font-size: 14px;
   color: #9ba3b4;
+}
+
+/* MOBILE FIXES */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  input[type="file"] {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .convert-btn {
+    padding: 13px;
+    font-size: 15px;
+  }
+
+  .download-btn {
+    padding: 13px;
+    font-size: 15px;
+  }
 }
